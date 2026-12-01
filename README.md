@@ -4,9 +4,10 @@ AMR (Autonomous Mobile Robot) route planning for pharmaceutical cleanrooms. The 
 
 > **Scope:** simulated proof of concept. Facility layout, timings, and blockage statistics are illustrative assumptions, not site data. Not validated for GMP use.
 
-![Scene 4: long blockage, learned reroute](assets/preview.gif)
+![3D digital twin: pallet stacker AMR in the Grade D warehouse](assets/still_chase.jpg)
 
-**Full demo video (60 s):** [assets/demo.mp4](assets/demo.mp4)
+**Demo video (3D digital twin, about 60 s):** [assets/demo.mp4](assets/demo.mp4)
+**Original 2D demo:** [assets/demo_2d.mp4](assets/demo_2d.mp4)
 
 ## What it does
 
@@ -28,12 +29,27 @@ AMR (Autonomous Mobile Robot) route planning for pharmaceutical cleanrooms. The 
 
 ## Demo scenes
 
-1. **Nominal transfer:** Grade D, MAL-1, Grade C, MAL-3, Grade B, with purge dwell.
-2. **Unsafe shortcut refused:** the naive shortest path (27 cells) crosses PAL-1 and PAL-2. The checker rejects it and the compliant route (45 cells) is approved.
-3. **Short blockage (6 s):** the policy waits, the airlock clears, the mission continues.
-4. **Long blockage (120 s):** the robot cannot see the duration. After 10 s the policy reroutes via MAL-2.
+1. **Facility digital twin and route approval:** the naive shortest path (27 cells) crosses PAL-1 and PAL-2. The checker rejects it and the compliant route (45 cells, via MAL-1 and MAL-3) is approved.
+2. **Brief airlock hold (6 s):** a cleaning cart occupies MAL-1. The policy waits, the cart leaves, and the pallet stacker purges through MAL-1 and MAL-3 to Grade B staging.
+3. **Long-term occupation (120 s):** the robot cannot see the duration. After 10 s the Q-learning policy reroutes via MAL-2.
 
-![Shortcut refused](assets/scene2_shortcut_refused.png)
+![Facility overview](assets/still_overview.jpg)
+
+### 3D render pipeline
+
+The simulation drives a Blender Cycles digital twin: an autonomous pallet stacker carrying a wrapped Euro pallet, a polished-concrete Grade D warehouse with pallet racks, Grade C and Grade B cleanroom suites, MAL and PAL airlocks with interlocked sliding doors and status lights, and a Grade A isolator. Every robot pose, door state, and lamp colour comes from the simulation timeline.
+
+```bash
+python render3d/export_scenes.py                 # sim timelines -> JSON
+python render3d/plan_frames.py                   # poses, doors, lamps, camera per frame
+blender -b -P render3d/render_frames.py -- /tmp/r3d
+blender -b -P render3d/overview.py -- /tmp/r3d
+python render3d/composite.py /tmp/r3d            # HUD, minimap, watermark -> assets/demo.mp4
+```
+
+Requires Blender 4.2 LTS and ffmpeg. CPU rendering at 960x540, 12 samples with denoising, about 20 s per frame on 2 cores.
+
+![Shortcut refused (2D)](assets/scene2_shortcut_refused.png)
 
 ## Results
 
@@ -78,7 +94,9 @@ cleanroom_amr/
   decision.py    blockage model, Q-learning, baselines, evaluation
   sim.py         mission executor with audit log
   experiment.py  shared setup used by demo, evaluation, tests
-scripts/         evaluate.py, render_demo.py
+  robots.py      2D robot body designs (robot_options.png)
+render3d/        Blender digital twin: scene builder, frame planner, renderer, compositor
+scripts/         evaluate.py, render_demo.py (2D), robot_options.py
 tests/           pytest suite
 ```
 
@@ -92,4 +110,4 @@ tests/           pytest suite
 
 ## Author
 
-Arewa Ojelade. MIT License.
+Arewa Ojelade, Axiom Labs. MIT License.
