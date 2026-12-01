@@ -28,7 +28,7 @@ COL = {0: (47, 54, 64), 1: (205, 212, 220), 2: (190, 214, 232), 3: (160, 200, 22
 
 # ---------------------------------------------------------------- watermark
 def watermark(img, dark=False):
-    """Axiom Labs mark: triangular 'A' glyph + wordmark, bottom-right."""
+    """Axiom Labs text wordmark, bottom-right (no logo glyph)."""
     ov = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
     col = (20, 33, 61, 150) if dark else (255, 255, 255, 185)
     sh = (0, 0, 0, 0) if dark else (0, 0, 0, 90)
@@ -36,12 +36,7 @@ def watermark(img, dark=False):
     txt = "AXIOM LABS"; ft = f(BOLD, 20)
     tw = d.textlength(txt, font=ft)
     tx = x1 - tw; ty = y1 - 22
-    gx = tx - 34
-    tri = [(gx, ty + 22), (gx + 13, ty - 1), (gx + 26, ty + 22)]
     for off, c in (((1, 1), sh), ((0, 0), col)):
-        t2 = [(a + off[0], b + off[1]) for a, b in tri]
-        d.line(t2 + [t2[0]], fill=c, width=3, joint="curve")
-        d.line([(gx + 7 + off[0], ty + 14 + off[1]), (gx + 19 + off[0], ty + 14 + off[1])], fill=c, width=3)
         d.text((tx + off[0], ty - 1 + off[1]), txt, font=ft, fill=c)
     d.text((tx + 1, ty + 22), "Applied physical AI", font=f(FONT, 10), fill=col)
     return Image.alpha_composite(img.convert("RGBA"), ov)
