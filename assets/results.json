@@ -1,0 +1,38 @@
+{
+  "reroute_extra_s": 62,
+  "learned_wait_threshold_s": 10,
+  "naive_path_cells": 27,
+  "naive_violations": [
+    "step 7: enters PAL-1 (PAL (Personnel Airlock)), forbidden for material robot",
+    "step 20: enters PAL-2 (PAL (Personnel Airlock)), forbidden for material robot"
+  ],
+  "compliant_path_cells": 45,
+  "compliant_violations": [],
+  "blocked_airlock_delay_s": {
+    "Always wait": {
+      "mean": 56.5558,
+      "p95": 142.05000000000018,
+      "max": 150.0
+    },
+    "Reroute immediately": {
+      "mean": 62.0,
+      "p95": 62.0,
+      "max": 62.0
+    },
+    "Q-learning policy": {
+      "mean": 39.5684,
+      "p95": 72.0,
+      "max": 72.0
+    },
+    "Oracle (knows duration)": {
+      "mean": 34.5026,
+      "p95": 62.0,
+      "max": 62.0
+    }
+  },
+  "mission_audit": {
+    "runs": 500,
+    "violations": 0,
+    "mean_time_s": 82.126
+  }
+}
