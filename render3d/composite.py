@@ -38,7 +38,7 @@ def watermark(img, dark=False):
     tx = x1 - tw; ty = y1 - 22
     for off, c in (((1, 1), sh), ((0, 0), col)):
         d.text((tx + off[0], ty - 1 + off[1]), txt, font=ft, fill=c)
-    d.text((tx + 1, ty + 22), "Applied physical AI", font=f(FONT, 10), fill=col)
+    d.text((tx + 1, ty + 22), "AI & Robotics", font=f(FONT, 10), fill=col)
     return Image.alpha_composite(img.convert("RGBA"), ov)
 
 
